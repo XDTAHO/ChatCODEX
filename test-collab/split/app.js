@@ -59,6 +59,23 @@ function bind(id, key) {
 bind('keyword', 'keyword');
 bind('area', 'area');
 bind('status', 'status');
+
+const clearButton = document.createElement('button');
+clearButton.type = 'button';
+clearButton.id = 'clear';
+clearButton.textContent = '清除篩選';
+$('status').insertAdjacentElement('afterend', clearButton);
+clearButton.addEventListener('click', () => {
+  state.keyword = '';
+  state.area = '';
+  state.status = '';
+  state.page = 1;
+  $('keyword').value = '';
+  $('area').value = '';
+  $('status').value = '';
+  render();
+});
+
 $('prev').addEventListener('click', () => { state.page -= 1; render(); });
 $('next').addEventListener('click', () => { state.page += 1; render(); });
 
