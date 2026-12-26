@@ -50,6 +50,7 @@ ul { padding-left:1.3em; margin:0; }
     <li class="step"><div class="who">Claude</div><div class="what">寫好程式和任務說明<span>說明寫在 HANDOFF.md，包含要改什麼、不能動什麼。</span></div><div class="state"></div></li>
     <li class="step"><div class="who">小C</div><div class="what">在新分支修改，提出合併請求（PR）<span>分支是獨立的副本，正式網站不受影響。</span></div><div class="state"></div></li>
     <li class="step"><div class="who">GitHub</div><div class="what">自動打開網頁測試<span>檢查項目事先寫好，每次提交都會跑一遍。</span></div><div class="state"></div></li>
+    <li class="step"><div class="who">Claude</div><div class="what">閱讀修改內容<span>確認沒有多改、漏改，補上自動檢查看不到的問題。</span></div><div class="state"></div></li>
     <li class="step"><div class="who">你</div><div class="what">按下合併，網站自動更新<span>只有你決定什麼時候上線。</span></div><div class="state"></div></li>
   </ol>
   <p id="result" aria-live="polite"></p>
@@ -87,7 +88,7 @@ function show(name) {
   for (const id of ['good', 'broken']) document.getElementById(id).setAttribute('aria-pressed', String(id === name));
 }
 document.getElementById('good').addEventListener('click', () => show('good'));
-document.getElementById('broken').addEventListener('click', () => show('brokn'));
+document.getElementById('broken').addEventListener('click', () => show('broken'));
 show('good');
 </script>
 </body>
