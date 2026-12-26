@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>設備點檢測試頁</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>設備點檢測試頁</h1></header>
+  <main>
+    <section class="stats" id="stats"></section>
+    <section class="toolbar">
+      <input id="keyword" type="search" placeholder="搜尋編號或名稱" aria-label="搜尋">
+      <select id="area" aria-label="區域"><option value="">全部區域</option><option>A 區</option><option>B 區</option><option>C 區</option><option>D 區</option></select>
+      <select id="status" aria-label="狀態"><option value="">全部狀態</option><option>正常</option><option>待檢</option><option>異常</option></select>
+    </section>
+    <div class="table-wrap"><table>
+      <thead><tr><th>編號</th><th>名稱</th><th>區域</th><th>狀態</th><th>點檢日期</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <nav class="pager"><button id="prev">上一頁</button><span id="pageInfo"></span><button id="next">下一頁</button></nav>
+  </main>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
