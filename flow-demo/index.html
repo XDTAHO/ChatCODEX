@@ -47,13 +47,25 @@ ul { padding-left:1.3em; margin:0; }
     <button id="broken" type="button" aria-pressed="false">不小心改壞</button>
   </div>
   <ol id="steps">
-    <li class="step"><div class="who">Claude</div><div class="what">寫好程式和任務說明<span>說明寫在 HANDOFF.md，包含要改什麼、不能動什麼。</span></div><div class="state"></div></li>
+    <li class="step"><div class="who">Claude</div><div class="what">寫好程式和任務說明<span>任務寫在 GitHub Issue，包含要改什麼、不能動什麼。</span></div><div class="state"></div></li>
     <li class="step"><div class="who">小C</div><div class="what">在新分支修改，提出合併請求（PR）<span>分支是獨立的副本，正式網站不受影響。</span></div><div class="state"></div></li>
     <li class="step"><div class="who">GitHub</div><div class="what">自動打開網頁測試<span>檢查項目事先寫好，每次提交都會跑一遍。</span></div><div class="state"></div></li>
     <li class="step"><div class="who">Claude</div><div class="what">閱讀修改內容<span>確認沒有多改、漏改，補上自動檢查看不到的問題。</span></div><div class="state"></div></li>
     <li class="step"><div class="who">你</div><div class="what">按下合併，網站自動更新<span>只有你決定什麼時候上線。</span></div><div class="state"></div></li>
   </ol>
   <p id="result" aria-live="polite"></p>
+
+  <h2 id="task-guide">任務單怎麼寫</h2>
+  <p>一張單只寫一件事，寫清楚下面四項。</p>
+  <table>
+    <thead><tr><th>欄位</th><th>寫什麼</th></tr></thead>
+    <tbody>
+      <tr><td>目標</td><td>想達成什麼，為什麼要做</td></tr>
+      <tr><td>要改的檔案</td><td>明確寫出檔案名稱</td></tr>
+      <tr><td>不能動的部分</td><td>其他檔案、既有功能和文字</td></tr>
+      <tr><td>完成條件</td><td>怎樣才算做好，方便檢查</td></tr>
+    </tbody>
+  </table>
 
   <h2>GitHub 檢查了什麼</h2>
   <table>
