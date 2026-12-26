@@ -35,6 +35,7 @@ th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid #d9e2ec; 
       <input id="keyword" type="search" placeholder="搜尋編號或名稱" aria-label="搜尋">
       <select id="area" aria-label="區域"><option value="">全部區域</option><option>A 區</option><option>B 區</option><option>C 區</option><option>D 區</option></select>
       <select id="status" aria-label="狀態"><option value="">全部狀態</option><option>正常</option><option>待檢</option><option>異常</option></select>
+      <button id="clear" type="button">清除篩選</button>
     </section>
     <div class="table-wrap"><table>
       <thead><tr><th>編號</th><th>名稱</th><th>區域</th><th>狀態</th><th>點檢日期</th></tr></thead>
@@ -707,6 +708,16 @@ function bind(id, key) {
 bind('keyword', 'keyword');
 bind('area', 'area');
 bind('status', 'status');
+$('clear').addEventListener('click', () => {
+  state.keyword = '';
+  state.area = '';
+  state.status = '';
+  state.page = 1;
+  $('keyword').value = '';
+  $('area').value = '';
+  $('status').value = '';
+  render();
+});
 $('prev').addEventListener('click', () => { state.page -= 1; render(); });
 $('next').addEventListener('click', () => { state.page += 1; render(); });
 
