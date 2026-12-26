@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 協作流程說明</title>
+<style>
+:root { --ink:#17261f; --soft:#52635a; --line:#cfd9d3; --bg:#f3f6f4; --card:#fff; --ok:#16794a; --bad:#b3261e; --wait:#7d8a83; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--bg); font:17px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; }
+main { max-width:860px; margin:0 auto; padding:56px 24px 72px; }
+h1 { margin:0 0 12px; font-size:clamp(30px,6vw,46px); line-height:1.25; }
+h2 { margin:56px 0 12px; font-size:24px; }
+p { margin:0 0 12px; max-width:38em; }
+a { color:var(--ok); }
+.live { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:20px; color:var(--soft); }
+.live img { display:block; height:20px; }
+.switch { display:flex; flex-wrap:wrap; gap:12px; margin:20px 0; }
+.switch button { padding:10px 18px; font:inherit; color:var(--ink); background:var(--card); border:1px solid var(--ink); border-radius:4px; cursor:pointer; }
+.switch button[aria-pressed="true"] { color:#fff; background:var(--ink); }
+.switch button:focus-visible { outline:3px solid var(--ok); outline-offset:2px; }
+ol { margin:0; padding:0; list-style:none; background:var(--card); border:1px solid var(--line); }
+.step { display:grid; grid-template-columns:8em 1fr 7em; gap:16px; padding:18px 20px; border-top:1px solid var(--line); }
+.step:first-child { border-top:0; }
+.who { font-weight:700; }
+.what span { display:block; color:var(--soft); font-size:15px; }
+.state { text-align:right; font-weight:700; color:var(--wait); white-space:nowrap; }
+.state.ok { color:var(--ok); } .state.bad { color:var(--bad); }
+#result { min-height:3.5em; margin-top:16px; font-weight:700; }
+table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); }
+th,td { padding:12px 16px; text-align:left; vertical-align:top; border-top:1px solid var(--line); }
+ul { padding-left:1.3em; margin:0; }
+@media (max-width:600px) { main { padding:36px 16px 56px; } .step { grid-template-columns:1fr auto; } .what { grid-column:1/-1; grid-row:2; } th,td { padding:10px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>兩個 AI 寫程式，<br>GitHub 負責檢查</h1>
+  <p>全程只用瀏覽器，不必安裝軟體。Claude 規劃與檢查，小C（ChatGPT）修改程式，GitHub Actions 自動測試，最後由你決定要不要上線。</p>
+  <div class="live"><span>正式版目前的檢查結果</span>
+    <a href="https://github.com/XDTAHO/ChatCODEX/actions/workflows/check.yml"><img src="https://github.com/XDTAHO/ChatCODEX/actions/workflows/check.yml/badge.svg?branch=main" alt="自動檢查狀態"></a></div>
+
+  <h2>流程怎麼走</h2>
+  <p>切換兩種情況，看看每一步會發生什麼事。</p>
+  <div class="switch">
+    <button id="good" type="button" aria-pressed="true">修改正確</button>
+    <button id="broken" type="button" aria-pressed="false">不小心改壞</button>
+  </div>
+  <ol id="steps">
+    <li class="step"><div class="who">Claude</div><div class="what">寫好程式和任務說明<span>說明寫在 HANDOFF.md，包含要改什麼、不能動什麼。</span></div><div class="state"></div></li>
+    <li class="step"><div class="who">小C</div><div class="what">在新分支修改，提出合併請求（PR）<span>分支是獨立的副本，正式網站不受影響。</span></div><div class="state"></div></li>
+    <li class="step"><div class="who">GitHub</div><div class="what">自動打開網頁測試<span>檢查項目事先寫好，每次提交都會跑一遍。</span></div><div class="state"></div></li>
+    <li class="step"><div class="who">Claude</div><div class="what">閱讀修改內容<span>確認沒有多改、漏改，補上自動檢查看不到的問題。</span></div><div class="state"></div></li>
+    <li class="step"><div class="who">你</div><div class="what">按下合併，網站自動更新<span>只有你決定什麼時候上線。</span></div><div class="state"></div></li>
+  </ol>
+  <p id="result" aria-live="polite"></p>
+
+  <h2>GitHub 檢查了什麼</h2>
+  <table>
+    <thead><tr><th>項目</th><th>怎樣算通過</th></tr></thead>
+    <tbody>
+      <tr><td>本頁內容</td><td>標題正確，五個步驟都在</td></tr>
+      <tr><td>本頁按鈕</td><td>按「不小心改壞」和「修改正確」，結果都會跟著變</td></tr>
+      <tr><td>點檢測試頁</td><td>600 筆資料沒有少，搜尋和換頁正常</td></tr>
+      <tr><td>程式錯誤</td><td>開啟和操作網頁時沒有出現錯誤</td></tr>
+    </tbody>
+  </table>
+
+  <h2>要注意的事</h2>
+  <ul>
+    <li>綠勾只代表「寫進清單的項目」都通過，不代表完全沒問題。</li>
+    <li>紅叉只是提醒，要另外設定分支保護，才能真的擋住合併。</li>
+    <li>這個 repo 和網站都是公開的，不要放密碼或公司內部資料。</li>
+  </ul>
+</main>
+<script>
+const scenarios = {
+  good: { states: [['完成','ok'],['完成','ok'],['✓ 通過','ok'],['完成','ok'],['可以合併','ok']], text: '檢查通過，看過內容後就能合併上線。' },
+  broken: { states: [['完成','ok'],['完成','ok'],['✕ 未通過','bad'],['等待',''],['等待','']], text: '檢查未通過，請小C 在同一個分支修正，GitHub 會自動再檢查一次。正式網站不受影響。' }
+};
+function show(name) {
+  const scenario = scenarios[name];
+  document.querySelectorAll('#steps .state').forEach((el, i) => {
+    el.textContent = scenario.states[i][0];
+    el.className = 'state ' + scenario.states[i][1];
+  });
+  document.getElementById('result').textContent = scenario.text;
+  for (const id of ['good', 'broken']) document.getElementById(id).setAttribute('aria-pressed', String(id === name));
+}
+document.getElementById('good').addEventListener('click', () => show('good'));
+document.getElementById('broken').addEventListener('click', () => show('broken'));
+show('good');
+</script>
+</body>
+</html>
