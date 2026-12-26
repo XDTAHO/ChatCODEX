@@ -1,0 +1,27 @@
+# 值班表：有人提交到 main 或提出合併請求（PR）時，自動檢查網頁
+name: 網頁自動檢查
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 取得檔案
+        uses: actions/checkout@v4
+      - name: 準備 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安裝檢查工具
+        run: pip install playwright
+      - name: 打開網頁檢查
+        run: python checks/check_pages.py
